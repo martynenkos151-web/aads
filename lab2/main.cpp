@@ -206,3 +206,27 @@ public:
         return os;
     }
 };
+
+template <typename T>
+void reverse_list(LinkedList<T>& list) {
+    if (list.size() < 2) return;
+    LinkedList<T> tmp;
+    while (!list.empty()) {
+        tmp.push_head(list[0]);
+        list.pop_heads();
+    }
+    list = tmp;
+}
+
+int main() {
+    try {
+        std::cout << "\n=== Reversed list ===" << std::endl;
+        LinkedList<int> s(5);
+        std::cout << "s = " << s << std::endl;
+        reverse_list(s);
+        std::cout << "reversed s = " << s << std::endl;
+
+    } catch (const std::exception& e) {
+        std::cout << "Unexpected: " << e.what() << std::endl;
+    }
+}
